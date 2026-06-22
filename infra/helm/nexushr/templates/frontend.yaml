@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nexushr-frontend
+  namespace: {{ .Values.namespace }}
+spec:
+  replicas: {{ .Values.frontend.replicas }}
+  selector:
+    matchLabels:
+      app: nexushr-frontend
+  template:
+    metadata:
+      labels:
+        app: nexushr-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: "{{ .Values.frontend.image }}:{{ .Values.frontend.tag }}"
+          ports:
+            - containerPort: {{ .Values.frontend.servicePort }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nexushr-frontend
+  namespace: {{ .Values.namespace }}
+spec:
+  selector:
+    app: nexushr-frontend
+  ports:
+    - port: {{ .Values.frontend.servicePort }}
+      targetPort: {{ .Values.frontend.servicePort }}
+

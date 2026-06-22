@@ -1,0 +1,7 @@
+apiVersion: v2
+name: nexushr
+description: NexusHR enterprise HR platform
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+

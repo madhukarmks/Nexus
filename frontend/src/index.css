@@ -1,0 +1,40 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #182126;
+  background:
+    radial-gradient(circle at top left, rgba(222, 107, 72, 0.14), transparent 28%),
+    radial-gradient(circle at top right, rgba(31, 111, 120, 0.16), transparent 24%),
+    linear-gradient(180deg, #f8f3eb 0%, #f0e8da 100%);
+  font-family: "Manrope", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Space Grotesk", sans-serif;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-3xl border border-white/60 bg-white/70 shadow-panel backdrop-blur;
+  }
+}
+

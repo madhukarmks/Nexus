@@ -1,0 +1,27 @@
+{{- if .Values.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: nexushr
+  namespace: {{ .Values.namespace }}
+spec:
+  rules:
+    - host: {{ .Values.ingress.host }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: nexushr-frontend
+                port:
+                  number: {{ .Values.frontend.servicePort }}
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: nexushr-backend
+                port:
+                  number: {{ .Values.backend.servicePort }}
+{{- end }}
+

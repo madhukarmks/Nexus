@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nexushr-config
+  namespace: nexushr
+data:
+  DB_URL: jdbc:postgresql://postgres.internal:5432/nexushr
+  DB_USERNAME: nexushr
+  REDIS_HOST: nexushr-redis
+  REDIS_PORT: "6379"
+  CORS_ALLOWED_ORIGINS: https://nexushr.example.com
+  OPENAI_MODEL: gpt-4o-mini
+

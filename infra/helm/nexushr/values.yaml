@@ -1,0 +1,32 @@
+namespace: nexushr
+
+backend:
+  image: ghcr.io/example/nexushr-backend
+  tag: latest
+  replicas: 3
+  servicePort: 8080
+
+frontend:
+  image: ghcr.io/example/nexushr-frontend
+  tag: latest
+  replicas: 2
+  servicePort: 80
+
+config:
+  dbUrl: jdbc:postgresql://postgres.internal:5432/nexushr
+  dbUsername: nexushr
+  redisHost: nexushr-redis
+  redisPort: "6379"
+  corsAllowedOrigins: https://nexushr.example.com
+
+secrets:
+  dbPassword: change-me
+  jwtSecret: change-me
+  openAiApiKey: change-me
+  huggingFaceApiKey: change-me
+  sentryDsn: ""
+
+ingress:
+  enabled: true
+  host: nexushr.example.com
+
